@@ -1,0 +1,19 @@
+---
+- name: Launch Scripts
+  hosts: all
+  gather_facts: yes
+  become: false
+
+  tasks:
+    - name: Check if the log exists
+      ansible.builtin.stat:
+        path: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.log"
+      register: log_info
+
+    - name: Fetch the log file
+      ansible.builtin.fetch:
+        src: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.log"
+        dest: "logs/{{ inventory_hostname }}/helloScript_{{ ansible_user }}.log"
+        flat: yes
+      when: log_info.stat.exists
+

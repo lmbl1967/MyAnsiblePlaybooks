@@ -1,0 +1,20 @@
+---
+- name: Install multiple packages
+  hosts: ansibleServer
+  gather_facts: yes   # Necessário para ansible_facts.packages
+  become: yes
+
+  vars:
+    packages:
+      - htop
+      - tree
+      - wget
+
+  tasks:
+    - name: Install Packages only if not already installed
+      apt:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ packages }}"
+      when: ansible_facts.packages[item] is not defined
+

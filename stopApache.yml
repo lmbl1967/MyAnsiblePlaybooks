@@ -1,0 +1,16 @@
+---
+- name: Stop httpd (Apache) on Ubuntu
+  hosts: ansibleServer
+  gather_facts: no
+  become: yes
+
+  vars:
+    serviceName: "apache2"
+
+  tasks:
+    - name: Stop Apache
+      ansible.builtin.service:
+        name: "{{ serviceName }}"
+        state: stopped
+        enabled: yes
+

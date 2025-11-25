@@ -1,0 +1,17 @@
+---
+- name: Edit configuration file inline
+  hosts: ansibleServer
+  become: yes
+  gather_facts: no
+
+  tasks:
+    - name: Add configuration block to /etc/motd
+      ansible.builtin.blockinfile:
+        path: /etc/motd
+        block: |
+          ####################################
+          # Managed by Ansible
+          # Inline configuration example
+          ####################################
+        marker: "# {mark} ANSIBLE MANAGED BLOCK"
+

@@ -1,0 +1,22 @@
+---
+- name: Install httpd (Apache) on Ubuntu
+  hosts: ansibleServer
+  gather_facts: no
+  become: yes
+
+  vars:
+    serviceName: "apache2"
+
+  tasks:
+    - name: Install Apache HTTP server
+      ansible.builtin.apt:
+        name: "{{ serviceName }}"
+        state: present
+        update_cache: yes
+
+    - name: Start and enable Apache service
+      ansible.builtin.service:
+        name: "{{ serviceName }}"
+        state: started
+        enabled: yes
+

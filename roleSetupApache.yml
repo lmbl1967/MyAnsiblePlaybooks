@@ -1,0 +1,9 @@
+---
+- name: Setup Apache Web Server
+  hosts: ansibleServer
+  gather_facts: no
+  become: yes
+
+  roles:
+    - apache
+

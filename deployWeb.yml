@@ -1,0 +1,27 @@
+---
+- name: Deploy Custom Apache Web Page
+  hosts: ansibleServer
+  become: yes
+  gather_facts: yes
+
+  tasks:
+    - name: Deploy template
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+      notify:
+        - restart_apache
+        - log_deployment
+  
+  handlers:
+    - name: restart_apache
+      ansible.builtin.service:
+        name: apache2
+        state: restarted
+
+    - name: log_deployment
+      ansible.builtin.lineinfile:
+        path: /var/log/ansible_deployments.log
+        line: "Template updated on {{ ansible_date_time.iso8601 }}"
+        create: yes
+

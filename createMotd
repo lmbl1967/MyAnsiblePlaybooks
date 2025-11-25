@@ -1,0 +1,17 @@
+---
+- hosts: ansibleServer
+  become: yes
+  tasks:
+    - name: Check motd
+      stat: { path: /etc/motd }
+      register: motd_info
+    - name: Criar motd
+      copy: { content: "Gerado por Ansible\n", dest: /etc/motd }
+      when: not motd_info.stat.exists
+      register: motd_create
+    - name: Output final
+      debug:
+        msg:
+        - "Existia? {{ motd_info.stat.exists }}"
+        - "Criado? {{ motd_create.changed | default('n/a') }}"
+

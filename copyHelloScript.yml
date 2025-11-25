@@ -1,0 +1,13 @@
+---
+- name: Copy Script
+  hosts: all
+  gather_facts: yes
+  become: false
+
+  tasks:
+    - name: Create script
+      ansible.builtin.template:
+        src: templates/helloScript.sh.j2
+        dest: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+        mode: '0755'
+

@@ -1,0 +1,32 @@
+---
+- name: Execute Script with block
+  hosts: all
+  gather_facts: yes
+  become: false
+
+  tasks:
+    - block:
+        - name: Execute the script on the remote node
+          ansible.builtin.command: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+          register: exec_output
+          changed_when: false
+
+        - name: Show execution output
+          ansible.builtin.debug:
+            var: exec_output.stdout_lines
+
+      rescue:
+        - name: Recover from execution failure
+          ansible.builtin.debug:
+            msg: "Script execution failed on {{ inventory_hostname }}. Cleaning up..."
+
+        - name: Remove failed script
+          ansible.builtin.file:
+            path: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+            state: absent
+
+      always:
+        - name: Always display completion message
+          ansible.builtin.debug:
+            msg: "Playbook finished for host {{ inventory_hostname }}"
+

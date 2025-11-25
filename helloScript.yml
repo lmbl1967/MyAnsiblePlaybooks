@@ -1,0 +1,35 @@
+---
+- name: Launch Scripts
+  hosts: all
+  gather_facts: yes
+  become: false
+
+  tasks:
+
+    - name: Criar script 
+      template:
+        src: templates/helloScript.sh.j2
+        dest: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+        mode: '0755'
+
+    - name: Executar o script no nó remoto
+      command: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+      register: exec_output
+      changed_when: false
+
+    - name: Mostrar output da execução
+      debug:
+        var: exec_output.stdout_lines
+
+    - name: Verificar se o log existe
+      stat:
+        path: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.log"
+      register: log_info
+
+    - name: Fazer fetch do log 
+      fetch:
+        src: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.log"
+        dest: "logs/{{ inventory_hostname }}/helloScript_{{ ansible_user }}.log"
+        flat: yes
+      when: log_info.stat.exists
+

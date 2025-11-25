@@ -1,0 +1,20 @@
+---
+- name: Upgrade Packages
+  hosts: ansibleServer
+  gather_facts: no
+  become: yes
+  tasks:
+    - name: Update APT cache
+      ansible.builtin.apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Full upgrade
+      ansible.builtin.apt:
+        upgrade: full
+      register: upgrade_result
+
+    - name: Summary
+      ansible.builtin.debug:
+        msg: "Packages changed: {{ upgrade_result.changed }}"
+

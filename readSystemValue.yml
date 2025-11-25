@@ -1,0 +1,42 @@
+---
+- name: Read basic system information
+  hosts: all
+  gather_facts: no
+  tasks:
+
+    - name: Get hostname
+      ansible.builtin.command: hostname
+      register: hn
+    - ansible.builtin.debug:
+        msg: "Hostname: {{ hn.stdout }}"
+
+    - name: Get OS release
+      ansible.builtin.command: cat /etc/os-release
+      register: os
+    - ansible.builtin.debug:
+        msg: "{{ os.stdout_lines }}"
+
+    - name: Get CPU info
+      ansible.builtin.command: cat /proc/cpuinfo
+      register: cpu
+    - ansible.builtin.debug:
+        msg: "CPU: {{ cpu.stdout_lines[0] }}"
+
+    - name: Get memory info
+      ansible.builtin.command: free -m
+      register: mem
+    - ansible.builtin.debug:
+        msg: "{{ mem.stdout_lines }}"
+
+    - name: Get disk info
+      ansible.builtin.command: df -h /
+      register: disk
+    - ansible.builtin.debug:
+        msg: "{{ disk.stdout_lines }}"
+
+    - name: Get uptime
+      ansible.builtin.command: uptime -p
+      register: up
+    - ansible.builtin.debug:
+        msg: "Uptime: {{ up.stdout }}"
+

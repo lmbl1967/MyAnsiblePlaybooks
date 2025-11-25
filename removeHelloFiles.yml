@@ -1,0 +1,16 @@
+---
+- name: Remove the log and the script from the remote server
+  hosts: all
+  gather_facts: yes
+
+  tasks:
+    - name: Delete script
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.sh"
+        state: absent
+
+    - name: Delete log file
+      ansible.builtin.file:
+        path: "{{ ansible_env.HOME }}/helloScript_{{ controller_user }}.log"
+        state: absent
+

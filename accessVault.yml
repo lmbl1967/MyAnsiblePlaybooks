@@ -1,0 +1,9 @@
+---
+- hosts: ansibleServer
+  vars_files:
+    - /tmp/secrets.yml
+  tasks:
+  - name: Show password
+    debug:
+      msg: "Password: {{ app_pass }}"
+
